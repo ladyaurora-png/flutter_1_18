@@ -30,11 +30,14 @@ class _CombineTextPageState extends State<CombineTextPage> {
   final TextEditingController input2 = TextEditingController();
   String result = ""; 
 
-  void combineText(){
+void combineText(){
     setState(() {
-      result = input1.text + " " + input2.text;
+      int num1 = int.tryParse(input1.text) ?? 0;
+      int num2 = int.tryParse(input2.text) ?? 0;
+
+      result = (num1 + num2).toString();
     });
-  }
+}
 
   @override
   Widget build(BuildContext context){
